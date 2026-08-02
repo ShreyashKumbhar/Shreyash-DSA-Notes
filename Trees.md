@@ -260,3 +260,97 @@ If none of these fit, then consider:
 - Iterative traversal
 
 ---
+
+# 5. Lowest Common Ancestor of a Binary Search Tree
+
+## Trigger
+
+Need to find the Lowest Common Ancestor (LCA) of two nodes in a **Binary Search Tree**.
+
+## Pattern
+
+**Use the BST Property**
+
+No need to traverse the entire tree.
+
+## Solution
+
+At every node:
+
+### Case 1
+
+Both `p` and `q` are smaller than the current node.
+
+```text
+Move left.
+```
+
+### Case 2
+
+Both `p` and `q` are greater than the current node.
+
+```text
+Move right.
+```
+
+### Case 3
+
+`p` and `q` are on different sides of the current node.
+
+```text
+Current node is the LCA.
+```
+
+Use `<=` and `>=` comparisons to handle the case where the current node is either `p` or `q`.
+
+### Base Case
+
+```text
+null → return null
+```
+
+## Mental Model
+
+```text
+          root
+         /    \
+        p      q
+```
+
+or
+
+```text
+        root (= p)
+              \
+               q
+```
+
+The first node where the search paths split is the Lowest Common Ancestor.
+
+## Key Insight
+
+```text
+Both on left?
+    ↓
+Move left.
+
+Both on right?
+    ↓
+Move right.
+
+Different sides (or current node is p/q)?
+    ↓
+Found the LCA.
+```
+
+---
+
+# Tree Pattern Summary
+
+| Problem | Main Pattern |
+|----------|--------------|
+| Invert Binary Tree | Recursive DFS |
+| Maximum Depth | Recursive DFS |
+| Same Tree | Simultaneous DFS |
+| Subtree of Another Tree | Double DFS + Same Tree |
+| Lowest Common Ancestor of a BST | BST Property |
