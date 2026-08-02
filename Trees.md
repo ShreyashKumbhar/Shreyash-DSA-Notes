@@ -210,6 +210,94 @@ This problem uses the **Same Tree** pattern as a helper.
 
 ---
 
+# 5. Lowest Common Ancestor of a Binary Search Tree
+
+## Trigger
+
+Need to find the first common ancestor of two nodes in a **BST**.
+
+## Pattern
+
+**BST Property**
+
+Use the ordering of a BST instead of traversing the entire tree.
+
+## Solution
+
+At every node:
+
+### Case 1
+
+Both `p` and `q` are smaller than the current node.
+
+```text
+Move left.
+```
+
+### Case 2
+
+Both `p` and `q` are greater than the current node.
+
+```text
+Move right.
+```
+
+### Case 3
+
+They are on different sides (or the current node is `p` or `q`).
+
+```text
+Current node is the Lowest Common Ancestor.
+```
+
+Use `<=` and `>=` comparisons so that if the current node is either `p` or `q`, it is correctly returned as the answer.
+
+## Base Case
+
+```text
+null → return null
+```
+
+## Mental Model
+
+```text
+If both nodes are on the same side,
+keep moving toward them.
+
+The first node where they split
+(or you land on one of them)
+is the LCA.
+```
+
+Example:
+
+```text
+        6
+      /   \
+     2     8
+    / \   / \
+   0   4 7   9
+      / \
+     3   5
+```
+
+- `p = 2`, `q = 8` → LCA = `6`
+- `p = 2`, `q = 4` → LCA = `2`
+
+## Key Insight
+
+```text
+Same side?
+    ↓
+Keep searching.
+
+Different sides?
+    ↓
+Found the LCA.
+```
+
+---
+
 # Tree Pattern Summary
 
 | Problem | Main Pattern |
@@ -218,6 +306,7 @@ This problem uses the **Same Tree** pattern as a helper.
 | Maximum Depth | Recursive DFS |
 | Same Tree | Simultaneous DFS |
 | Subtree of Another Tree | Double DFS + Same Tree |
+| Lowest Common Ancestor of a BST | BST Property |
 
 ---
 
@@ -260,97 +349,3 @@ If none of these fit, then consider:
 - Iterative traversal
 
 ---
-
-# 5. Lowest Common Ancestor of a Binary Search Tree
-
-## Trigger
-
-Need to find the Lowest Common Ancestor (LCA) of two nodes in a **Binary Search Tree**.
-
-## Pattern
-
-**Use the BST Property**
-
-No need to traverse the entire tree.
-
-## Solution
-
-At every node:
-
-### Case 1
-
-Both `p` and `q` are smaller than the current node.
-
-```text
-Move left.
-```
-
-### Case 2
-
-Both `p` and `q` are greater than the current node.
-
-```text
-Move right.
-```
-
-### Case 3
-
-`p` and `q` are on different sides of the current node.
-
-```text
-Current node is the LCA.
-```
-
-Use `<=` and `>=` comparisons to handle the case where the current node is either `p` or `q`.
-
-### Base Case
-
-```text
-null → return null
-```
-
-## Mental Model
-
-```text
-          root
-         /    \
-        p      q
-```
-
-or
-
-```text
-        root (= p)
-              \
-               q
-```
-
-The first node where the search paths split is the Lowest Common Ancestor.
-
-## Key Insight
-
-```text
-Both on left?
-    ↓
-Move left.
-
-Both on right?
-    ↓
-Move right.
-
-Different sides (or current node is p/q)?
-    ↓
-Found the LCA.
-```
-
----
-
-# Tree Pattern Summary
-
-| Problem | Main Pattern |
-|----------|--------------|
-| Invert Binary Tree | Recursive DFS |
-| Maximum Depth | Recursive DFS |
-| Same Tree | Simultaneous DFS |
-| Subtree of Another Tree | Double DFS + Same Tree |
-| Lowest Common Ancestor of a BST | BST Property |
