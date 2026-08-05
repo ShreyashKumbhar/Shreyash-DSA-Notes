@@ -296,6 +296,110 @@ Different sides?
 Found the LCA.
 ```
 
+
+---
+
+# 6. Binary Tree Level Order Traversal
+
+## Trigger
+
+Need to visit nodes level by level.
+
+## Pattern
+
+**BFS**
+
+## Solution
+
+Simply create a queue and add the root.
+
+While the queue is not empty:
+
+- Get the current queue size.
+- Run an inner loop for that many nodes.
+- Remove each node and add its value to the current level.
+- Push its left and right children into the queue.
+
+## Mental Model
+
+```text
+One queue
+
+↓
+
+Process exactly
+queue size nodes
+
+↓
+
+One level completed
+```
+
+---
+
+# 7. Validate Binary Search Tree
+
+## Trigger
+
+Need to verify whether a tree satisfies the BST property.
+
+## Pattern
+
+**Recursive DFS + Range**
+
+## Solution
+
+Maintain a valid range using a left and right bound.
+
+- Moving left updates the right bound to the current node value.
+- Moving right updates the left bound to the current node value.
+- If any node falls outside its valid range, the tree is invalid.
+
+## Mental Model
+
+```text
+Every node
+
+must stay inside
+
+(left, right)
+```
+
+---
+
+# 8. Kth Smallest Element in a BST
+
+## Trigger
+
+Need the kth smallest value in a BST.
+
+## Pattern
+
+**Recursive DFS (Inorder)**
+
+## Solution
+
+Perform an inorder traversal.
+
+- Traverse left.
+- Decrement k when visiting the current node.
+- If k becomes 0, this is the answer.
+- Continue to the right subtree for remaining unvisited nodes.
+
+## Mental Model
+
+```text
+Left
+
+↓
+
+Node (k--)
+
+↓
+
+Right
+```
+
 ---
 
 # Tree Pattern Summary
